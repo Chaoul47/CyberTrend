@@ -1,0 +1,3 @@
+# Optional but recommended: real multilingual embeddings + offline AR/EN/FR translation.
+# Installed by the Docker image when ML=1 (default). CPU-only torch is installed first in the Dockerfile.
+sentence-transformers>=3.0

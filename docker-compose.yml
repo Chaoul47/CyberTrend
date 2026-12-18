@@ -1,0 +1,22 @@
+services:
+  # Ollama runs natively on the host (Windows, GPU). No ollama / model-pull containers.
+  app:
+    build:
+      context: .
+      args:
+        ML: ${ML:-1}
+        STEALTH: ${STEALTH:-0}
+        ARGOS: ${ARGOS:-0}
+    ports:
+      - "${CT_PORT:-8000}:8000"
+    env_file: .env
+    environment:
+      CT_OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - data:/data
+    restart: unless-stopped
+
+volumes:
+  data:

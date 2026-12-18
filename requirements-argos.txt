@@ -1,0 +1,2 @@
+# Optional offline translation (Qwen translates by default). Build with ARGOS=1.
+argostranslate>=1.9
